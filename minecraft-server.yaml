@@ -261,7 +261,7 @@ Resources:
   # ---------------------------------------------------------------------------
   MinecraftSubnet:
     Type: AWS::EC2::Subnet
-    DependsOn: MinecraftInstance
+
     Properties:
       VpcId: !Ref MinecraftVPC
       CidrBlock: 10.0.1.0/24
@@ -439,7 +439,7 @@ Resources:
     Type: AWS::EC2::EIPAssociation
     Properties:
       InstanceId: !Ref MinecraftInstance
-      EIP: !Ref MinecraftEIP
+      AssociationId: !GetAtt MinecraftEIP.AllocationId
 
 
   # ===========================================================================
@@ -583,7 +583,7 @@ Resources:
   # Versioning is enabled so you can restore to any previous point in time.
   # ===========================================================================
   WorldBackupBucket:
-    Type: AWS::S3::Backet
+    Type: AWS::S3::Bucket # previously backet instead of bucket
     Properties:
       BucketName: !Sub '${AWS::StackName}-world-backup'
       VersioningConfiguration:
