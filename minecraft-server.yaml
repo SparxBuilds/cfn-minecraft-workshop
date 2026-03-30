@@ -87,7 +87,7 @@ Parameters:
 
   JavaMaxRam:
     Type: String
-    Default: '1300M'
+    Default: '1536M'
     Description: >
       Maximum JVM heap size. Use M for megabytes or G for gigabytes (e.g. 2G).
       Must leave headroom for the OS — don't set this to the full instance RAM.
@@ -108,7 +108,7 @@ Parameters:
 
   Motd:
     Type: String
-    Default: 'The Workshop Sparking Server'
+    Default: 'My Workshop Server'
     Description: Message shown in the Minecraft multiplayer server list.
 
   Difficulty:
